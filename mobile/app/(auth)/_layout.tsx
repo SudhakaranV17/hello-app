@@ -1,0 +1,17 @@
+import React from "react";
+import { Redirect, Stack } from "expo-router";
+import { useAuth } from "@clerk/expo";
+
+const AuthLayout = () => {
+  const { isSignedIn, isLoaded } = useAuth();
+  if (!isLoaded) return null;
+  if (isSignedIn) return <Redirect href={"/(tabs)"} />;
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="index" />
+      <Stack.Screen name="sso-callback" options={{ animation: "none" }} />
+    </Stack>
+  );
+};
+
+export default AuthLayout;
