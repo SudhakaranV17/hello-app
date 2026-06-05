@@ -23,11 +23,13 @@ export async function authCallback(
   next: NextFunction,
 ) {
   try {
+    console.log("auth callback hit");
     const { userId: clerkId } = getAuth(req);
     if (!clerkId) {
       return res.status(401).json({ message: "Unauthorized" });
     }
     let user = await User.findOne({ clerkId });
+    console.log("auth: user from db", user);
     if (!user) {
       const clerkUser = await clerkClient.users.getUser(clerkId);
       user = await User.create({
@@ -38,11 +40,13 @@ export async function authCallback(
           : clerkUser.emailAddresses[0]?.emailAddress.split("@")[0]!,
         avatar: clerkUser.imageUrl,
       });
-
-      res.json(user);
+      console.log("auth: user created", user);
+      return res.json(user);
     }
-    res.json({ user });
+    console.log("auth: user sent", user);
+    res.json(user);
   } catch (error) {
+    console.log("auth: error", error);
     res.status(500);
     next(error);
   }
