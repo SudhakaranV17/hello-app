@@ -2,13 +2,17 @@ import { useSSO } from "@clerk/expo";
 import { useState } from "react";
 import { Alert } from "react-native";
 import * as Linking from "expo-linking";
+
 export const useSocialAuth = () => {
   const [loadingStrategy, setLoadingStrategy] = useState<string | null>(null);
   const { startSSOFlow } = useSSO();
 
   //GOOGLE
   const signInWithGoogle = async () => {
-    console.log("hi");
+    if (loadingStrategy) {
+      return;
+    }
+    console.log("user clicked sign in with google");
 
     setLoadingStrategy("google");
     try {

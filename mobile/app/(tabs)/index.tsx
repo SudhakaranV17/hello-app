@@ -1,4 +1,6 @@
-import { Text, ScrollView } from "react-native";
+import * as Sentry from "@sentry/react-native";
+
+import { Text, ScrollView, Button } from "react-native";
 import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -9,7 +11,13 @@ const ChatsTab = () => {
         className="bg-surface"
         contentInsetAdjustmentBehavior="automatic"
       >
-        <Text>ChatsTab</Text>
+        <Button
+          title="Try!"
+          onPress={() => {
+            Sentry.captureException(new Error("First error"));
+          }}
+        />
+        <Text className="text-white">ChatsTab</Text>
       </ScrollView>
     </SafeAreaView>
   );
